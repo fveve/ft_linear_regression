@@ -1,15 +1,16 @@
 import matplotlib.pyplot as plt
 import numpy as np
-import second_equation as se
+import training_model as se
 
 se.run_program()
 
-mileage = se.mileage
-prices = se.prices
+mileage = np.array(se.mileage, dtype="float")
+prices =np.array(se.prices, dtype="float")
+max_mileage = se.max_mileage
 
-scaled_mileage = mileage /mileage.max()
-x_line = np.linspace(0, mileage.max(), 100)
-x_scaled = x_line /mileage.max()
+scaled_mileage = mileage /max_mileage
+x_line = np.linspace(0, max_mileage, 100)
+x_scaled = x_line /max_mileage
 predicted_y_line = se.estimatePrice(x_scaled)
 
 
